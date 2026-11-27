@@ -360,7 +360,13 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 20000);
 
-      const resp = await fetch(`${API_BASE}/api/v1/loan-applications`, {
+      // Until the loan API's address is configured, use the Vercel function
+      // /api/submit, which emails the application to MAIL_TO.
+      const submitUrl = API_BASE
+        ? `${API_BASE}/api/v1/loan-applications`
+        : "/api/submit";
+
+      const resp = await fetch(submitUrl, {
         method: "POST",
         body: fd,
         signal: controller.signal,
