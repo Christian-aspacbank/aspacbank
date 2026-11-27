@@ -333,7 +333,7 @@ export default function AspacChatbot() {
       <button
         aria-label={open ? "Close ASPAC Assistant" : "Open ASPAC Assistant"}
         onClick={() => setOpen((v) => !v)}
-        className="fixed z-40 bottom-4 right-4 transform transition-transform duration-300 ease-in-out hover:scale-110 focus:outline-none focus:ring-4 focus:ring-primary/30 rounded-full"
+        className="fixed z-40 bottom-4 right-4 transform transition-transform duration-300 ease-in-out hover:scale-110 focus:outline-none focus:ring-4 focus:ring-primary rounded-full"
       >
         {open ? (
           <div className="bg-white rounded-full p-3 shadow-xl border border-gray-200">
@@ -351,7 +351,7 @@ export default function AspacChatbot() {
             </svg>
           </div>
         ) : (
-          <img
+          <img width={1500} height={600}
             src="/chatbot.png"
             alt="Chat with ASPAC Assistant"
             className="w-40 h-40 object-contain drop-shadow-2xl cursor-pointer"
@@ -428,7 +428,7 @@ export default function AspacChatbot() {
                   <button
                     key={label}
                     onClick={() => handleAsk(QUICK_REPLY_MAP[label] ?? label)}
-                    className="text-xs px-3 py-1 rounded-full border border-gray-300 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    className="text-xs px-3 py-1 rounded-full border border-gray-300 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
                   >
                     {label}
                   </button>
@@ -455,7 +455,7 @@ export default function AspacChatbot() {
               />
               <button
                 type="submit"
-                className={`px-3 py-2 rounded-xl text-white shadow focus:outline-none focus:ring-2 focus:ring-primary/40 ${BRAND.primaryClass}`}
+                className={`px-3 py-2 rounded-xl text-white shadow focus:outline-none focus:ring-2 focus:ring-primary ${BRAND.primaryClass}`}
               >
                 Send
               </button>

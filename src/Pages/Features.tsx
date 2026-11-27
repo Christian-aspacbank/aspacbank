@@ -16,7 +16,7 @@ const FeatureCard: React.FC<FeatureItem> = ({ title, image, description }) => (
     viewport={{ once: true, amount: 0.2 }}
     className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-[0_0_15px_#EBD839] transition-shadow duration-300 flex flex-col"
   >
-    <img
+    <img width={333} height={256}
       src={image}
       alt={title}
       className="w-full h-64 object-cover"
@@ -78,7 +78,7 @@ const Features: React.FC = () => {
         {/* HERO SECTION */}
         <section className="relative overflow-hidden bg-aspac-green text-white py-12 md:py-16">
           {/* 🟢 Background Media Layers with Parallax Scaling Effect */}
-          <img
+          <img width={1104} height={400}
             src="/features3.jpg"
             alt="Highlights of ASPAC Bank services and community"
             className="absolute inset-0 h-full w-full object-cover opacity-35 scale-105 transition-transform duration-[10s] ease-out pointer-events-none"
@@ -359,7 +359,7 @@ const Features: React.FC = () => {
                 <div className="mt-8 text-center">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="bg-gray-100 hover:bg-gray-200 text-gray-900 px-6 py-3 rounded-full font-medium transition duration-300 focus:outline-none focus:ring-4 focus:ring-primary/30"
+                    className="bg-gray-100 hover:bg-gray-200 text-gray-900 px-6 py-3 rounded-full font-medium transition duration-300 focus:outline-none focus:ring-4 focus:ring-primary"
                   >
                     Close
                   </button>

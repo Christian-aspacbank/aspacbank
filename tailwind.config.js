@@ -4,11 +4,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        "aspac-green": "#459243",
+        // UI green. The official brand hex #459243 is only 3.86:1 against
+        // white, which fails WCAG AA (4.5:1) for normal-size text and for
+        // white text on green buttons. #3a7a38 is the same hue ~16% darker
+        // (5.1:1 on white) so text, buttons and badges stay readable.
+        // Keep exact-brand uses (logo files, manifest/theme-color) on "brand".
+        "aspac-green": "#3a7a38",
         "aspac-yellow": "#EBD839",
+        brand: "#459243",
 
         // semantic names
-        primary: "#459243",
+        primary: "#3a7a38",
         accent: "#EBD839",
         // WCAG-safe darker green for small/normal-weight text on white or
         // accent-yellow backgrounds, where "primary" alone falls short of

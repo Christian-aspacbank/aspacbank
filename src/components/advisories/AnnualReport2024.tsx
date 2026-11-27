@@ -145,7 +145,7 @@ export default function AnnualReport2024() {
                       className={[
                         "group rounded-2xl border p-4 text-left transition duration-300",
                         isActive
-                          ? "border-[#459243] bg-gradient-to-br from-[#459243] to-[#38cb2c] text-white shadow-lg shadow-green-700/20"
+                          ? "border-primary bg-gradient-to-br from-primary to-[#38cb2c] text-white shadow-lg shadow-green-700/20"
                           : "border-green-100 bg-white text-gray-700 hover:-translate-y-0.5 hover:border-green-200 hover:bg-green-50",
                       ].join(" ")}
                     >
@@ -251,7 +251,7 @@ export default function AnnualReport2024() {
                   className={[
                     "group relative overflow-hidden rounded-3xl border p-4 text-left transition duration-300 sm:p-5",
                     isActive
-                      ? "border-[#459243] bg-white shadow-xl shadow-green-900/10"
+                      ? "border-primary bg-white shadow-xl shadow-green-900/10"
                       : "border-green-100 bg-white/80 shadow-sm hover:-translate-y-0.5 hover:border-green-200 hover:bg-white hover:shadow-lg",
                   ].join(" ")}
                 >
@@ -288,7 +288,7 @@ export default function AnnualReport2024() {
                         </span>
 
                         {isActive && (
-                          <span className="rounded-full bg-[#459243] px-2.5 py-1 text-[10px] font-bold text-white">
+                          <span className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold text-white">
                             Selected
                           </span>
                         )}

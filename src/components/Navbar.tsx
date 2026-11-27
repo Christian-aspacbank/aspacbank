@@ -63,13 +63,13 @@ const Navbar: React.FC = () => {
       <nav
         className={`w-[90%] transition-all justify-self-end mr-5 sm:mr-0 sm:justify-self-center rounded-full mt-5 duration-300 fixed top-0 left-0 right-0 z-[90] px-3 sm:px-10 flex items-center justify-between ${
           scrolled
-            ? "bg-white text-[#459243] py-2 sm:py-5 shadow-md"
+            ? "bg-white text-primary py-2 sm:py-5 shadow-md"
             : "bg-[#ffffff] bg-clip-padding backdrop-filter   backdrop-blur-md bg-opacity-60  text-[#064703]  py-1 sm:py-3"
         }`}
       >
         <Link
           to="/"
-          className="text-[#459243] text-xl font-medium flex items-center space-x-2 flex-nowrap "
+          className="text-primary text-xl font-medium flex items-center space-x-2 flex-nowrap "
           onClick={() => {
             closeAll();
             window.scrollTo({
@@ -78,12 +78,12 @@ const Navbar: React.FC = () => {
             });
           }}
         >
-          <img
+          <img width={675} height={675}
             src="/Aspac_logo-03A.png"
             alt="ASPAC Bank Logo"
             className="w-10 h-8 object-contain shrink-0"
           />
-          <span className="text-[#459243] text-xs  sm:text-xl font-semibold min-w-max ">
+          <span className="text-primary text-xs  sm:text-xl font-semibold min-w-max ">
             ASPAC Bank
           </span>
         </Link>
@@ -99,14 +99,14 @@ const Navbar: React.FC = () => {
               setIsReportsOpen(false);
             }}
           >
-            <div className="cursor-pointer flex items-center gap-1 hover:text-[#459243] transition-colors duration-300">
+            <div className="cursor-pointer flex items-center gap-1 hover:text-primary transition-colors duration-300">
               Advisory
               <span
                 className={`transition-transform duration-300 ${isAdvisoryOpen ? "-rotate-45" : ""}`}
               >
                 <IoIosArrowDown size={18} className="pt-1" />
               </span>
-              <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-[#459243] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+              <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
             </div>
 
             <div
@@ -116,7 +116,7 @@ const Navbar: React.FC = () => {
                 <li className="hover:bg-gray-100 rounded-md">
                   <Link
                     to="/advisories"
-                    className="block px-4 py-2 text-gray-700 hover:text-[#459243] transition-colors"
+                    className="block px-4 py-2 text-gray-700 hover:text-primary transition-colors"
                     onClick={() => {
                       closeAll();
                       window.scrollTo({
@@ -134,7 +134,7 @@ const Navbar: React.FC = () => {
                   onMouseEnter={() => setIsReportsOpen(true)}
                   onMouseLeave={() => setIsReportsOpen(false)}
                 >
-                  <div className="w-full text-left flex justify-between items-center px-4 py-2 text-gray-700 hover:text-[#459243] transition-colors">
+                  <div className="w-full text-left flex justify-between items-center px-4 py-2 text-gray-700 hover:text-primary transition-colors">
                     <span>Financial Overview</span>
                     <span
                       className={`text-sm transition-transform duration-300 ${isReportsOpen ? "-rotate-45" : ""}`}
@@ -150,7 +150,7 @@ const Navbar: React.FC = () => {
                       <li className="hover:bg-gray-100 rounded-md">
                         <Link
                           to="/advisories/financial-overview/aspacbank-balance-sheet"
-                          className="block px-4 py-2 text-gray-700 hover:text-[#459243] transition-colors"
+                          className="block px-4 py-2 text-gray-700 hover:text-primary transition-colors"
                           onClick={() => {
                             closeAll();
                             window.scrollTo({
@@ -176,7 +176,7 @@ const Navbar: React.FC = () => {
                         behavior: "smooth",
                       });
                     }}
-                    className="block px-4 py-2 text-gray-700 hover:text-[#459243] transition-colors"
+                    className="block px-4 py-2 text-gray-700 hover:text-primary transition-colors"
                   >
                     Annual Report
                   </Link>
@@ -193,10 +193,10 @@ const Navbar: React.FC = () => {
                 behavior: "smooth",
               });
             }}
-            className="relative hover:text-[#459243] transition-colors duration-150 group"
+            className="relative hover:text-primary transition-colors duration-150 group"
           >
             Services
-            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-[#459243] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
           </Link>
           <Link
             to="/features"
@@ -207,10 +207,10 @@ const Navbar: React.FC = () => {
                 behavior: "smooth",
               });
             }}
-            className="relative hover:text-[#459243] transition-colors duration-150 group"
+            className="relative hover:text-primary transition-colors duration-150 group"
           >
             Features
-            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-[#459243] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
           </Link>
           <Link
             to="/careers"
@@ -221,10 +221,10 @@ const Navbar: React.FC = () => {
                 behavior: "smooth",
               });
             }}
-            className="relative hover:text-[#459243] transition-colors duration-150 group"
+            className="relative hover:text-primary transition-colors duration-150 group"
           >
             Careers
-            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-[#459243] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
           </Link>
           <Link
             to="/branches"
@@ -235,16 +235,16 @@ const Navbar: React.FC = () => {
                 behavior: "smooth",
               });
             }}
-            className="relative hover:text-[#459243] transition-colors duration-150 group"
+            className="relative hover:text-primary transition-colors duration-150 group"
           >
             Branches
-            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-[#459243] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+            <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
           </Link>
         </div>
 
         {/* Right: Desktop CTA (md+) */}
         {/* <div className="hidden md:flex md:items-center">
-        <button className="px-4 py-2 bg-[#459243] text-white rounded-md hover:bg-green-600 whitespace-nowrap">
+        <button className="px-4 py-2 bg-primary text-white rounded-md hover:bg-green-600 whitespace-nowrap">
           Get Started
         </button>
       </div> */}

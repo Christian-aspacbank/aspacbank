@@ -181,7 +181,7 @@ const Careers: React.FC = () => {
       <div className="min-h-screen bg-slate-50/60 font-sans">
         {/* 🟢 HERO HEADER SECTION */}
         <section className="relative w-full h-[26rem] sm:h-[32rem] overflow-hidden bg-slate-900">
-          <img
+          <img width={1137} height={400}
             src="/Careers.jpg"
             alt="ASPAC Bank professional team collaborating"
             className="absolute inset-0 h-full w-full object-cover object-center transform scale-105 brightness-[0.65]"
@@ -244,7 +244,7 @@ const Careers: React.FC = () => {
                       aria-selected={active}
                       className={`px-5 py-2.5 rounded-xl text-xs font-bold tracking-wider uppercase transition-all duration-200 border ${
                         active
-                          ? "bg-[#459243] text-white border-[#459243] shadow-md shadow-emerald-700/10"
+                          ? "bg-primary text-white border-primary shadow-md shadow-emerald-700/10"
                           : "bg-slate-50 text-slate-600 border-slate-100 hover:border-slate-300 hover:bg-slate-100/60"
                       }`}
                     >
@@ -273,11 +273,11 @@ const Careers: React.FC = () => {
                     {/* Upper contextual header details row */}
                     <div className="flex items-center justify-between gap-4 border-b border-slate-50 pb-5 mb-5">
                       <div className="flex items-center gap-3.5">
-                        <div className="p-3 bg-slate-50 rounded-2xl text-[#459243] group-hover:bg-[#459243]/10 transition-colors duration-300">
+                        <div className="p-3 bg-slate-50 rounded-2xl text-primary group-hover:bg-primary/10 transition-colors duration-300">
                           {getCategoryIcon(job.category)}
                         </div>
                         <div className="space-y-2 text-start">
-                          <h3 className="text-sm md:text-xl font-bold text-slate-900 group-hover:text-[#459243] transition-colors duration-200 leading-snug">
+                          <h3 className="text-sm md:text-xl font-bold text-slate-900 group-hover:text-primary transition-colors duration-200 leading-snug">
                             {job.title}
                           </h3>
                           <div className="flex items-center gap-1.5 text-slate-400 font-medium text-xs mt-1">
@@ -297,7 +297,7 @@ const Careers: React.FC = () => {
                     {/* Qualifications Subsection Layout */}
                     <div className="mb-5">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2 mb-2.5">
-                        <FaCheckCircle className="text-[#459243]/80 text-[13px]" />
+                        <FaCheckCircle className="text-primary/80 text-[13px]" />
                         Key Qualifications
                       </h4>
                       <ul className="space-y-2 text-start">
@@ -315,7 +315,7 @@ const Careers: React.FC = () => {
                     {/* Responsibilities Subsection Layout */}
                     <div className="mb-2">
                       <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2 mb-2.5">
-                        <FaListUl className="text-[#459243]/80 text-[13px]" />
+                        <FaListUl className="text-primary/80 text-[13px]" />
                         Core Responsibilities
                       </h4>
                       <ul className="space-y-2 text-start">
@@ -343,7 +343,7 @@ const Careers: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mt-16 bg-gradient-to-br from-slate-900 to-emerald-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl relative overflow-hidden group"
           >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#459243]/20 to-transparent rounded-bl-full pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/20 to-transparent rounded-bl-full pointer-events-none" />
 
             <div className="relative z-10 max-w-3xl">
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-3 text-primary">
@@ -359,7 +359,7 @@ const Careers: React.FC = () => {
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="mailto:hr_recruitment@aspacbank.com"
-                  className="inline-flex items-center gap-3 bg-[#459243] hover:bg-[#459243]/90 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/40 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 text-sm focus:outline-none focus:ring-4 focus:ring-[#459243]/40"
+                  className="inline-flex items-center gap-3 bg-primary hover:bg-primary/90 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-950/40 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 text-sm focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-primary"
                 >
                   <FaEnvelope className="text-sm" />
                   aspacbank@aspacbank.com

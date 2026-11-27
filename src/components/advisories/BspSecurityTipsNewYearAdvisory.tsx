@@ -15,7 +15,7 @@ const BspSecurityTipsNewYearAdvisory: React.FC<Props> = ({
 }) => {
   return (
     <figure className={className}>
-      <img
+      <img width={1000} height={1212}
         src={IMG_SRC}
         alt={title}
         loading="lazy"

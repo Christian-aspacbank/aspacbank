@@ -1,7 +1,12 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Environment variables
+# Environment variables: never commit real values. Set them in Vercel
+# (Project → Settings → Environment Variables). .env.example lists the names.
 .env
+.env.*
+**/.env
+**/.env.*
+!.env.example
 backend/.env
 
 # dependencies

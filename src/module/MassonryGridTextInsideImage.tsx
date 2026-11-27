@@ -46,6 +46,8 @@ const MasonryGridTextInsideImage = ({
             )} overflow-hidden`}
           >
             <img
+              width={333}
+              height={256}
               src={item.image}
               alt={item.title}
               loading="lazy"

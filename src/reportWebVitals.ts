@@ -1,15 +1,59 @@
-import { ReportHandler } from 'web-vitals';
+import type { Metric } from "web-vitals";
 
-const reportWebVitals = (onPerfEntry?: ReportHandler) => {
-  if (onPerfEntry && onPerfEntry instanceof Function) {
-    import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
-      getCLS(onPerfEntry);
-      getFID(onPerfEntry);
-      getFCP(onPerfEntry);
-      getLCP(onPerfEntry);
-      getTTFB(onPerfEntry);
-    });
-  }
+type Sample = { name: Metric["name"]; value: number };
+
+/**
+ * Real-visitor Core Web Vitals (web-vitals v4: LCP, INP, CLS, FCP, TTFB).
+ *
+ * - With a callback, every metric is passed to it (handy in development:
+ *   `reportWebVitals(console.log)`).
+ * - Without one, in production builds, metrics are batched and sent once, when
+ *   the page is hidden or closed, to /api/vitals using navigator.sendBeacon.
+ *   Only anonymous numbers, the landing-page path, and "mobile"/"desktop" are
+ *   sent. No cookies, IDs, query strings, or personal data.
+ */
+const reportWebVitals = (onPerfEntry?: (metric: Metric) => void) => {
+  const send = onPerfEntry ?? (process.env.NODE_ENV === "production" ? beaconSender() : null);
+  if (!send) return;
+
+  import("web-vitals").then(({ onCLS, onINP, onLCP, onFCP, onTTFB }) => {
+    onCLS(send);
+    onINP(send);
+    onLCP(send);
+    onFCP(send);
+    onTTFB(send);
+  });
 };
+
+function beaconSender() {
+  if (typeof navigator === "undefined" || !navigator.sendBeacon) return null;
+
+  // Metrics describe the page the visitor landed on (LCP/CLS are measured
+  // for the initial load), so record that path rather than later SPA routes.
+  const path = window.location.pathname;
+  const device = window.matchMedia("(max-width: 767px)").matches ? "mobile" : "desktop";
+  const queue = new Map<string, Sample>();
+
+  const flush = () => {
+    if (!queue.size) return;
+    const body = JSON.stringify({ path, device, metrics: Array.from(queue.values()) });
+    queue.clear();
+    try {
+      navigator.sendBeacon("/api/vitals", new Blob([body], { type: "application/json" }));
+    } catch {
+      /* never break the page over analytics */
+    }
+  };
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flush();
+  });
+  window.addEventListener("pagehide", flush);
+
+  // Keep only the latest value per metric (CLS/INP update during the visit).
+  return (metric: Metric) => {
+    queue.set(metric.name, { name: metric.name, value: metric.value });
+  };
+}
 
 export default reportWebVitals;

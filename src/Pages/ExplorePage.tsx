@@ -50,7 +50,7 @@ const ExplorePage: React.FC = () => {
 
           {/* Hero image with proper alt and constrained width */}
           <figure className="mx-auto mb-8 max-w-3xl">
-            <img
+            <img width={1920} height={1280}
               src="/Safebanking.jpg"
               alt="Teller assisting a client—Simply Safe in-branch service"
               className="w-full rounded-lg shadow-lg"

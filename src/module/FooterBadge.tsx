@@ -18,7 +18,7 @@ export function FooterBadge() {
         <div className="grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-3">
-              <img
+              <img width={48} height={48}
                 src="/favicon.ico"
                 alt="ASPAC Bank"
                 className="h-12 w-12 rounded-xl shadow-md"
@@ -186,13 +186,13 @@ export function FooterBadge() {
               </p>
 
               <span className="flex gap-3 items-center justify-items-center mt-3 pt-1 border-t border-primary/10 ">
-                <FaLocationDot size={20} className="text-[#459243]" />
+                <FaLocationDot size={20} className="text-primary" />
                 <p className="text-gray-600 text-sm mt-1">
                   ASPAC Bank Building, Guizo, Mandaue City, Cebu, Philippines
                 </p>
               </span>
               <span className="flex gap-3 items-center justify-items-center mt-1">
-                <FaEnvelope className="text-[#459243] mt-1" />
+                <FaEnvelope className="text-primary mt-1" />
                 <p className="text-gray-600 text-sm ">
                   aspacbank@aspacbank.com
                 </p>

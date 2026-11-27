@@ -170,7 +170,7 @@ const AnnualReport: React.FC = () => {
                     href={report.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#229b15] to-[#38cb2c] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-green-700/20 transition hover:scale-[1.01] hover:shadow-xl hover:shadow-green-700/25 focus:outline-none focus:ring-4 focus:ring-green-200 active:scale-[0.99]"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#229b15] to-[#38cb2c] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-green-700/20 transition hover:scale-[1.01] hover:shadow-xl hover:shadow-green-700/25 focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-primary active:scale-[0.99]"
                   >
                     <span>View Report</span>
                     <span className="transition group-hover:translate-x-1">

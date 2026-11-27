@@ -161,7 +161,7 @@ const AnnualReports: React.FC = () => {
                     className={[
                       "group relative overflow-hidden rounded-3xl border p-4 text-left transition duration-300 sm:p-5",
                       isSelected
-                        ? "border-[#459243] bg-white shadow-xl shadow-green-900/10"
+                        ? "border-primary bg-white shadow-xl shadow-green-900/10"
                         : "border-green-100 bg-white/80 shadow-sm hover:-translate-y-0.5 hover:border-green-200 hover:bg-white hover:shadow-lg",
                     ].join(" ")}
                   >
@@ -193,7 +193,7 @@ const AnnualReports: React.FC = () => {
                             {report.year}
                           </span>
                           {isSelected && (
-                            <span className="rounded-full bg-[#459243] px-2.5 py-1 text-[10px] font-bold text-white">
+                            <span className="rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold text-white">
                               Selected
                             </span>
                           )}

@@ -52,11 +52,11 @@ const OurServices: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="bg-gray-50/50 min-h-screen text-gray-800 font-sans selection:bg-[#459243]/20 selection:text-[#459243]"
+        className="bg-gray-50/50 min-h-screen text-gray-800 font-sans selection:bg-primary/20 selection:text-primary"
       >
         {/* Modern Immersive Hero Section */}
         <section className="relative h-[65vh] sm:h-[70vh] w-full flex items-center justify-start overflow-hidden">
-          <img
+          <img width={1920} height={648}
             src="/Services5.jpg"
             alt="ASPAC Bank services collage"
             className="absolute inset-0 h-full w-full object-cover "
@@ -102,7 +102,7 @@ const OurServices: React.FC = () => {
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <span className="text-xs uppercase tracking-widest font-extrabold text-[#459243] bg-[#459243]/10 px-4 py-1.5 rounded-full">
+            <span className="text-xs uppercase tracking-widest font-extrabold text-primary bg-primary/10 px-4 py-1.5 rounded-full">
               Why ASPAC Bank
             </span>
 
@@ -126,8 +126,8 @@ const OurServices: React.FC = () => {
             viewport={{ once: true, margin: "-100px" }}
           >
             <div className="w-full lg:w-1/2 relative group">
-              <div className="absolute -inset-2 bg-gradient-to-r from-[#459243] to-[#fbbf24] rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
-              <img
+              <div className="absolute -inset-2 bg-gradient-to-r from-primary to-[#fbbf24] rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
+              <img width={1200} height={800}
                 src="/customer-support1.jpg"
                 alt="Customer support in-branch"
                 className="relative w-full aspect-[4/3] object-cover rounded-3xl shadow-xl border border-gray-100"
@@ -135,8 +135,8 @@ const OurServices: React.FC = () => {
               />
             </div>
             <div className="w-full lg:w-1/2 space-y-5">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#459243]">
-                <span className="w-2 h-2 rounded-full bg-[#459243]" />
+              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="w-2 h-2 rounded-full bg-primary" />
                 <span>Customer Centric Support</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
@@ -149,7 +149,7 @@ const OurServices: React.FC = () => {
               </p>
               <button
                 onClick={() => setShowModal(true)}
-                className="inline-flex items-center justify-center bg-[#459243] hover:bg-[#459243]/90 text-white font-medium px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-[#459243]/20"
+                className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-primary"
               >
                 <FaPhoneAlt className="mr-2 text-sm" /> Contact Us
               </button>
@@ -165,8 +165,8 @@ const OurServices: React.FC = () => {
             viewport={{ once: true, margin: "-100px" }}
           >
             <div className="w-full lg:w-1/2 relative group">
-              <div className="absolute -inset-2 bg-gradient-to-r from-[#fbbf24] to-[#459243] rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
-              <img
+              <div className="absolute -inset-2 bg-gradient-to-r from-[#fbbf24] to-primary rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
+              <img width={1200} height={800}
                 src="/security.jpg"
                 alt="Secure banking systems"
                 className="relative w-full aspect-[4/3] object-cover rounded-3xl shadow-xl"
@@ -174,8 +174,8 @@ const OurServices: React.FC = () => {
               />
             </div>
             <div className="w-full lg:w-1/2 space-y-5">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#459243]">
-                <span className="w-2 h-2 rounded-full bg-[#459243]" />
+              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="w-2 h-2 rounded-full bg-primary" />
                 <span>Enterprise Security</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
@@ -188,7 +188,7 @@ const OurServices: React.FC = () => {
               </p>
               <button
                 onClick={() => setShowModal(true)}
-                className="inline-flex items-center justify-center bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-gray-900/20"
+                className="inline-flex items-center justify-center bg-gray-900 hover:bg-gray-800 text-white font-medium px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-gray-900"
               >
                 Learn More Verification
               </button>
@@ -206,8 +206,8 @@ const OurServices: React.FC = () => {
             viewport={{ once: true, margin: "-100px" }}
           >
             <div className="w-full lg:w-1/2 relative group">
-              <div className="absolute -inset-2 bg-gradient-to-r from-[#459243] to-[#fbbf24] rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
-              <img
+              <div className="absolute -inset-2 bg-gradient-to-r from-primary to-[#fbbf24] rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
+              <img width={1200} height={800}
                 src="/online-banking.jpg"
                 alt="Convenient over-the-counter services"
                 className="relative w-full aspect-[4/3] object-cover rounded-3xl shadow-xl"
@@ -215,8 +215,8 @@ const OurServices: React.FC = () => {
               />
             </div>
             <div className="w-full lg:w-1/2 space-y-5">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#459243]">
-                <span className="w-2 h-2 rounded-full bg-[#459243]" />
+              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="w-2 h-2 rounded-full bg-primary" />
                 <span>Seamless Accessibility</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
@@ -235,7 +235,7 @@ const OurServices: React.FC = () => {
                     behavior: "smooth",
                   });
                 }}
-                className="inline-flex items-center justify-center bg-[#fbbf24] hover:bg-[#fbbf24]/90 text-gray-950 font-bold px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-[#fbbf24]/20"
+                className="inline-flex items-center justify-center bg-[#fbbf24] hover:bg-[#fbbf24]/90 text-gray-950 font-bold px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-gray-900"
               >
                 <FaMapMarkerAlt className="mr-2 text-sm" /> Find a Branch Area
               </Link>
@@ -251,8 +251,8 @@ const OurServices: React.FC = () => {
             viewport={{ once: true, margin: "-100px" }}
           >
             <div className="w-full lg:w-1/2 relative group">
-              <div className="absolute -inset-2 bg-gradient-to-r from-[#fbbf24] to-[#459243] rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
-              <img
+              <div className="absolute -inset-2 bg-gradient-to-r from-[#fbbf24] to-primary rounded-3xl blur opacity-20 group-hover:opacity-30 transition duration-300" />
+              <img width={1200} height={800}
                 src="/financial-advice.jpg"
                 alt="Advisors providing financial guidance"
                 className="relative w-full aspect-[4/3] object-cover rounded-3xl shadow-xl"
@@ -260,8 +260,8 @@ const OurServices: React.FC = () => {
               />
             </div>
             <div className="w-full lg:w-1/2 space-y-5">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-[#459243]">
-                <span className="w-2 h-2 rounded-full bg-[#459243]" />
+              <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="w-2 h-2 rounded-full bg-primary" />
                 <span>Expert Guidance</span>
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-primary tracking-tight">
@@ -274,7 +274,7 @@ const OurServices: React.FC = () => {
               </p>
               <button
                 onClick={() => setShowModal(true)}
-                className="inline-flex items-center justify-center bg-[#459243] hover:bg-[#459243]/90 text-white font-medium px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-[#459243]/20"
+                className="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-white font-medium px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-primary"
               >
                 Talk to a Consultant
               </button>
@@ -303,7 +303,7 @@ const OurServices: React.FC = () => {
                 aria-modal="true"
                 aria-label="Contact ASPAC Bank"
               >
-                <div className="w-12 h-12 bg-[#459243]/10 rounded-2xl flex items-center justify-center text-[#459243] mx-auto mb-4">
+                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mx-auto mb-4">
                   <FaPhoneAlt className="text-xl" />
                 </div>
                 <h2 className="text-2xl font-black text-gray-900 mb-2 text-center">
@@ -337,7 +337,7 @@ const OurServices: React.FC = () => {
                 <div className="w-full">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="w-full bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-xl font-semibold shadow-md transition focus:outline-none focus:ring-4 focus:ring-gray-900/20"
+                    className="w-full bg-gray-900 hover:bg-gray-800 text-white py-4 rounded-xl font-semibold shadow-md transition focus:outline-none focus:ring-4 focus:ring-gray-900"
                   >
                     Close Window
                   </button>

@@ -46,12 +46,12 @@ const Footer: React.FC = () => {
      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 gap-10 lg:gap-0 lg:grid-cols-3 lg:justify-items-center">
         <div>
           <h2 className="text-lg font-bold text-black mb-3 flex items-end gap-2">
-        <img
+        <img width={675} height={675}
           src="/Aspac_logo-03A.png"
           alt="ASPAC Bank Logo"
           className="w-10 h-8 object-contain"
         />
-        <span className="text-[#459243] text-xl font-semibold min-w-max">
+        <span className="text-primary text-xl font-semibold min-w-max">
           ASPAC Bank
         </span> 
             
@@ -67,7 +67,7 @@ const Footer: React.FC = () => {
               href="https://www.facebook.com/aspacbank0620/"
               target="_blank"
               rel="noopener noreferrer"
-             className="bg-[#469243c9] p-2 rounded-2xl h-max hover:bg-[#459243] transition"
+             className="bg-[#469243c9] p-2 rounded-2xl h-max hover:bg-primary transition"
             >
               <FaFacebookF size={16} color="#fff" />
             </a>
@@ -75,7 +75,7 @@ const Footer: React.FC = () => {
               href="https://www.youtube.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-[#469243c9] p-3 rounded-full hover:bg-[#459243] transition"
+              className="bg-[#469243c9] p-3 rounded-full hover:bg-primary transition"
             >
               <FaYoutube color="#fff" />
             </a> */}
@@ -84,15 +84,15 @@ const Footer: React.FC = () => {
         <div>
           <ul className="space-y-3  text-sm w-full lg:w-60">
             <li className="flex items-center gap-2">
-              <FaPhone className="text-[#459243]" />
+              <FaPhone className="text-primary" />
               <span>(032) 501-2724 | 0898-272-2724.</span>
             </li>
             <li className="flex items-center gap-2">
-              <FaEnvelope className="text-[#459243]" />
+              <FaEnvelope className="text-primary" />
               <span>aspacbank@aspacbank.com</span>
             </li>
             <li className="flex items-center gap-2">
-              <FaLocationDot size={20} className="text-[#459243]" />
+              <FaLocationDot size={20} className="text-primary" />
               <span>ASPAC Bank Building, Guizo, Mandaue City, Cebu, Philippines</span>
             </li>
           </ul>

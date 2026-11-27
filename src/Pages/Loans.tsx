@@ -140,7 +140,7 @@ const Loans: React.FC = () => {
       <div className="bg-gray-50 min-h-screen">
         {/* 🟢 HERO SECTION (commercial bank style) */}
         <section className="relative w-full h-[54rem] sm:h-[43rem] md:h-[46rem] overflow-hidden">
-          <img
+          <img width={1920} height={1280}
             src="/loans.jpg"
             alt="Customer signing a loan agreement with a bank officer"
             className="w-full h-full object-cover object-center"
@@ -225,7 +225,7 @@ const Loans: React.FC = () => {
               whileInView="visible"
               viewport={{ once: true }}
             >
-              <span className="text-xs uppercase tracking-widest font-extrabold text-[#459243] bg-[#459243]/10 px-4 py-1.5 rounded-full">
+              <span className="text-xs uppercase tracking-widest font-extrabold text-primary bg-primary/10 px-4 py-1.5 rounded-full">
                 In ASPAC Bank
               </span>
 
@@ -294,13 +294,13 @@ const Loans: React.FC = () => {
           <div className="mt-12 flex flex-wrap justify-center gap-4 px-6">
             <button
               onClick={() => setShowModal(true)}
-              className="bg-primary text-white font-semibold px-8 py-4 rounded-xl shadow-md hover:bg-aspac-yellow/90 transition duration-300 text-sm md:text-lg focus:outline-none focus:ring-4 focus:ring-aspac-yellow/60"
+              className="bg-primary text-white font-semibold px-8 py-4 rounded-xl shadow-md hover:bg-aspac-yellow/90 transition duration-300 text-sm md:text-lg focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-gray-900"
             >
               Talk to a Loan Officer
             </button>
             <a
               href="#how-it-works"
-              className="text-primary font-semibold px-8 py-4 rounded-xl border border-primary/40 hover:bg-aspac-yellow/30 hover:text-primary transition duration-300 text-sm md:text-lg focus:outline-none focus:ring-4 focus:ring-primary/40"
+              className="text-primary font-semibold px-8 py-4 rounded-xl border border-primary/40 hover:bg-aspac-yellow/30 hover:text-primary transition duration-300 text-sm md:text-lg focus:outline-none focus:ring-4 focus:ring-primary"
             >
               See How It Works
             </a>
@@ -394,7 +394,7 @@ const Loans: React.FC = () => {
             </p>
             <button
               onClick={() => setShowModal(true)}
-              className="inline-block bg-aspac-yellow text-black px-8 py-4 rounded-xl font-semibold hover:bg-aspac-yellow/90 transition text-sm md:text-lg shadow-md focus:outline-none focus:ring-4 focus:ring-aspac-yellow/60"
+              className="inline-block bg-aspac-yellow text-black px-8 py-4 rounded-xl font-semibold hover:bg-aspac-yellow/90 transition text-sm md:text-lg shadow-md focus:outline-none focus:ring-4 focus:ring-gray-900"
             >
               Inquire Now
             </button>
@@ -440,7 +440,7 @@ const Loans: React.FC = () => {
                 <div className="mt-8 text-center">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="bg-gray-100 hover:bg-gray-200 text-gray-900 px-6 py-3 rounded-full font-medium transition duration-300 focus:outline-none focus:ring-4 focus:ring-primary/30"
+                    className="bg-gray-100 hover:bg-gray-200 text-gray-900 px-6 py-3 rounded-full font-medium transition duration-300 focus:outline-none focus:ring-4 focus:ring-primary"
                   >
                     Close
                   </button>

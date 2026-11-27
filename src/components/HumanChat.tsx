@@ -320,7 +320,7 @@ export default function HumanChat({
                     }}
                     aria-label="Edit your message"
                     disabled={busy}
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none focus:border-green-400 focus:bg-white focus:ring-4 focus:ring-green-100 sm:text-sm"
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-base text-slate-700 outline-none focus:border-green-400 focus:bg-white focus:ring-4 focus:ring-primary sm:text-sm"
                   />
                   <div className="mt-2 flex justify-end gap-2">
                     <button
@@ -453,7 +453,7 @@ export default function HumanChat({
             {error}
           </p>
         )}
-        <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1.5 pl-4 pr-1.5 transition focus-within:border-green-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-green-100">
+        <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1.5 pl-4 pr-1.5 transition focus-within:border-green-400 focus-within:bg-white focus-within:ring-4 focus-within:ring-primary">
           <input
             type="text"
             value={input}

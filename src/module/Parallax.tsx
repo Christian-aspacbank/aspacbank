@@ -1,7 +1,10 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, EffectFade, Keyboard, A11y } from "swiper/modules";
 import { useEffect, useState } from "react";
+import type { Swiper as SwiperInstance } from "swiper";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { FaPause, FaPlay } from "react-icons/fa";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/effect-fade";
@@ -49,6 +52,15 @@ export default function ParallaxHero({
   // const [activeIndex, setActiveIndex] = useState(0);
   const { scrollY } = useScroll();
   const prefersReducedMotion = usePrefersReducedMotion();
+  // WCAG 2.2.2: auto-rotating content needs a way to pause it.
+  const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
+  const [paused, setPaused] = useState(false);
+  const toggleAutoplay = () => {
+    if (!swiper?.autoplay) return;
+    if (paused) swiper.autoplay.start();
+    else swiper.autoplay.stop();
+    setPaused(!paused);
+  };
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 768);
@@ -83,8 +95,9 @@ export default function ParallaxHero({
         autoplay={
           prefersReducedMotion
             ? false
-            : { delay: 9000, disableOnInteraction: false }
+            : { delay: 9000, disableOnInteraction: false, pauseOnMouseEnter: true }
         }
+        onSwiper={setSwiper}
         pagination={{ clickable: true }}
         onSlideChange={(swiper) => {
           // setActiveIndex(swiper.realIndex);
@@ -129,12 +142,13 @@ export default function ParallaxHero({
 
                   <p className="mt-5 text-white/80 text-sm md:text-base">
                     Learn more about{"     "}
-                    <a
-                      href={slide.subtitleLinkTo}
+                    {/* Router link: a plain <a href> reloaded the whole app. */}
+                    <Link
+                      to={slide.subtitleLinkTo ?? "/"}
                       className="underline font-semibold hover:text-white"
                     >
                       {slide.subtitleLinkText}
-                    </a>
+                    </Link>
                   </p>
                 </motion.div>
               </div>
@@ -187,6 +201,18 @@ export default function ParallaxHero({
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {!prefersReducedMotion && (
+        <button
+          type="button"
+          onClick={toggleAutoplay}
+          aria-label={paused ? "Play slideshow" : "Pause slideshow"}
+          aria-pressed={paused}
+          className="absolute bottom-4 left-4 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          {paused ? <FaPlay aria-hidden="true" /> : <FaPause aria-hidden="true" />}
+        </button>
+      )}
     </section>
   );
 }

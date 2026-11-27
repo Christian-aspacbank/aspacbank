@@ -46,7 +46,7 @@ export default function HandoffForm({
   const turnstileRef = useRef<TurnstileHandle>(null);
 
   const fieldClass =
-    "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-base text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-green-400 focus:bg-white focus:ring-4 focus:ring-green-100 sm:text-sm";
+    "w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-base text-slate-700 outline-none transition placeholder:text-slate-400 focus:border-green-400 focus:bg-white focus:ring-4 focus:ring-primary sm:text-sm";
   const labelClass = "mb-1 block text-xs font-medium text-slate-600";
 
   const handleSubmit = async (e: React.FormEvent) => {

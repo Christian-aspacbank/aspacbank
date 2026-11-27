@@ -338,7 +338,7 @@ const DepositAccount = () => {
         <section className="bg-white border-y border-slate-100 py-20">
           <div className="max-w-7xl mx-auto px-6">
             <div className="text-center mb-16">
-              <span className="text-xs font-extrabold tracking-widest text-emerald-600 uppercase bg-emerald-50 px-3 py-1 rounded-full">
+              <span className="text-xs font-extrabold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-3 py-1 rounded-full">
                 Financial Portfolio
               </span>
               <h2 className="text-3xl md:text-4xl uppercase text-primary tracking-tight font-bold mt-3 mb-4">
@@ -364,7 +364,7 @@ const DepositAccount = () => {
                   <div>
                     {product.image && (
                       <div className="mb-5 relative rounded-2xl overflow-hidden h-40 w-full bg-slate-100">
-                        <img
+                        <img width={568} height={160}
                           src={product.image}
                           alt={product.name}
                           loading="lazy"

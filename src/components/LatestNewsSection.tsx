@@ -2,7 +2,35 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FaArrowRight, FaShieldAlt } from "react-icons/fa";
+import { useInView } from "react-intersection-observer";
 import BspSecurityTipsNewYearAdvisory from "./advisories/BspSecurityTipsNewYearAdvisory";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
+
+/**
+ * News card video. Previously each video autoplayed from page load, which made
+ * the homepage download ~3 MB of video before the user scrolled to it.
+ * Now the file is only fetched near the viewport, and reduced-motion users get
+ * a paused video with controls instead of an endless autoplay loop.
+ */
+function NewsVideo({ src, label }: { src: string; label: string }) {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const { ref, inView } = useInView({ triggerOnce: true, rootMargin: "200px 0px" });
+
+  return (
+    <video
+      ref={ref}
+      src={inView ? src : undefined}
+      autoPlay={inView && !prefersReducedMotion}
+      controls={prefersReducedMotion}
+      muted
+      loop
+      playsInline
+      preload={prefersReducedMotion ? "metadata" : "auto"}
+      aria-label={label}
+      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+    />
+  );
+}
 
 type NewsItem = {
   title: string;
@@ -91,7 +119,7 @@ export default function LatestNewsSection({
                 </div>
 
                 <div>
-                  <p className="text-xs uppercase tracking-[0.3em] text-primary/60">
+                  <p className="text-xs uppercase tracking-[0.3em] text-primary-dark">
                     {featuredAdvisory.label}
                   </p>
 
@@ -113,7 +141,7 @@ export default function LatestNewsSection({
         </motion.section>
 
         <div className="mb-12 text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-primary/70">
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary-dark">
             {eyebrow}
           </p>
 
@@ -223,7 +251,7 @@ export default function LatestNewsSection({
                     <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/40 via-black/10 to-transparent" />
 
                     {item.mediaType === "image" ? (
-                      <img
+                      <img width={1600} height={1066}
                         src={item.mediaSrc || "/bogo_reopens.jpg"}
                         alt={item.mediaAlt || item.title}
                         loading="lazy"
@@ -231,13 +259,9 @@ export default function LatestNewsSection({
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                     ) : (
-                      <video
+                      <NewsVideo
                         src={item.mediaSrc || "/assets/vid/cnsvid3.webm"}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        label={item.mediaAlt || item.title}
                       />
                     )}
 

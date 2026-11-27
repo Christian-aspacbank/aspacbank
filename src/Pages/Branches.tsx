@@ -610,8 +610,6 @@ const Branches = () => {
               name: "ASPAC Bank Oslob",
               image: [
                 "/assets/branchesimages/osb1.webp",
-                "/assets/branchesimages/osb2.webp",
-                "/assets/branchesimages/osb3.webp",
               ],
               url: "https://www.aspacbank.com/branches",
               address: {
@@ -643,7 +641,7 @@ const Branches = () => {
 
       <section className="min-h-screen bg-gray-50 py-12 px-4 pt-28 md:px-10">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-bold text-center text-[#459243] mb-12">
+          <h1 className="text-3xl md:text-4xl font-bold text-center text-primary mb-12">
             Our Branches
           </h1>
 
@@ -706,7 +704,7 @@ const Branches = () => {
                   >
                     {branch.images.map((img, i) => (
                       <SwiperSlide key={i}>
-                        <img
+                        <img width={1200} height={900}
                           src={img}
                           alt={branch.name}
                           loading="lazy"

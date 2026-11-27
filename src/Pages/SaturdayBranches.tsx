@@ -59,7 +59,7 @@ const SaturdayBranches: React.FC = () => {
             aria-label="ASPAC Bank branch building"
           />
           {/* Brand-green wash for text contrast */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#2f6b2e]/95 via-[#459243]/90 to-[#357a35]/90" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#2f6b2e]/95 via-primary/90 to-[#357a35]/90" />
 
           {/* Decorative accents */}
           <div className="pointer-events-none absolute -top-16 -right-10 h-56 w-56 rounded-full bg-[#EBD839]/20 blur-3xl" />
@@ -101,7 +101,7 @@ const SaturdayBranches: React.FC = () => {
         {/* BRANCH GRID */}
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16 lg:px-10">
           <div className="mb-10 text-center">
-            <h2 className="text-2xl font-bold text-[#459243] sm:text-3xl">
+            <h2 className="text-2xl font-bold text-primary sm:text-3xl">
               Saturday Branch Locations
             </h2>
             <p className="mx-auto mt-2 max-w-2xl text-sm text-gray-600 sm:text-base">
@@ -114,10 +114,10 @@ const SaturdayBranches: React.FC = () => {
             {saturdayBranches.map((branch) => (
               <div
                 key={branch.name}
-                className="group flex flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#459243]/30 hover:shadow-lg"
+                className="group flex flex-col rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
               >
                 <div className="mb-4 flex items-start justify-between gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#459243]/10 text-[#459243] transition-colors duration-300 group-hover:bg-[#459243] group-hover:text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                     <FaLandmark className="text-xl" />
                   </div>
 
@@ -135,12 +135,12 @@ const SaturdayBranches: React.FC = () => {
                 </p>
 
                 <div className="mt-4 flex items-start gap-2 text-sm text-gray-600">
-                  <FaMapMarkerAlt className="mt-0.5 shrink-0 text-[#459243]" />
+                  <FaMapMarkerAlt className="mt-0.5 shrink-0 text-primary" />
                   <span>{branch.address}</span>
                 </div>
 
                 <div className="mt-4 flex items-center gap-2 border-t border-gray-100 pt-4 text-sm">
-                  <FaClock className="shrink-0 text-[#459243]" />
+                  <FaClock className="shrink-0 text-primary" />
                   <span className="font-semibold text-gray-800">
                     9:00 AM – 3:00 PM
                   </span>
@@ -152,9 +152,9 @@ const SaturdayBranches: React.FC = () => {
 
         {/* ADDITIONAL INFO */}
         <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-6 lg:px-10">
-          <div className="rounded-2xl border border-[#459243]/15 bg-white p-6 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-primary/15 bg-white p-6 shadow-sm sm:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#459243]/10 text-[#459243]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <FaCalendarCheck className="text-lg" />
               </div>
               <div>

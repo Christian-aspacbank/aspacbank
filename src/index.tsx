@@ -13,7 +13,7 @@ root.render(
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
+// Production: sends anonymous Core Web Vitals to /api/vitals (see
+// reportWebVitals.ts). Development: pass a callback to inspect them, e.g.
+// reportWebVitals(console.log).
 reportWebVitals();

@@ -315,7 +315,7 @@ const TuitionFeeCollection: React.FC = () => {
                   OFFICIAL
                 </span>
                 <div className="mb-4 overflow-hidden rounded-xl bg-slate-100 aspect-video">
-                  <img
+                  <img width={284} height={160}
                     src="assets/tuitionpaymentphotos/UC.jpg"
                     alt="University of Cebu"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -340,7 +340,7 @@ const TuitionFeeCollection: React.FC = () => {
                   OFFICIAL
                 </span>
                 <div className="mb-4 overflow-hidden rounded-xl bg-slate-100 aspect-video">
-                  <img
+                  <img width={284} height={160}
                     src="assets/tuitionpaymentphotos/USC.jpg"
                     alt="University of San Carlos"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -384,7 +384,7 @@ const TuitionFeeCollection: React.FC = () => {
                     OFFICIAL
                   </span>
                   <div className="mb-4 overflow-hidden rounded-xl bg-slate-100 aspect-video">
-                    <img
+                    <img width={284} height={160}
                       src={school.img}
                       alt={school.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

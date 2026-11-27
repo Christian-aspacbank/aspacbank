@@ -21,6 +21,8 @@ import ParallaxHero from "./module/Parallax";
 import CoreTiles from "./components/CoreTiles";
 import LatestNewsSection from "./components/LatestNewsSection";
 import { FaShieldAlt } from "react-icons/fa";
+import { useModalA11y } from "./hooks/useModalA11y";
+import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion";
 
 /**
  * WelcomePage – ASPAC brand integration
@@ -37,6 +39,14 @@ const WelcomePage: React.FC = () => {
     triggerOnce: true,
     rootMargin: "200px 0px",
   });
+  const prefersReducedMotion = usePrefersReducedMotion();
+  // Escape to close, focus trap, and focus restore for the contact dialog.
+  const contactPanelRef = useModalA11y<HTMLDivElement>(showContactModal, () =>
+    setShowContactModal(false),
+  );
+  // Background video: skip loading/playing it entirely for reduced-motion users
+  // (the poster image stays), and only fetch it once the section is near view.
+  const playOslobVideo = oslobVideoInView && !prefersReducedMotion;
   // Toggle this if your Layout already renders a global header
 
   return (
@@ -101,20 +111,33 @@ const WelcomePage: React.FC = () => {
           <span className="text-xs font-semibold text-primary px-3 py-1 rounded-full bg-primary/10">
             Advisory
           </span>
-          <div
-            className="overflow-hidden whitespace-nowrap w-full"
-            aria-live="polite"
-          >
-            <div className="animate-[scroll_18s_linear_infinite] inline-block min-w-full">
-              {news.map((n) => (
-                <button
-                  key={n.title}
-                  onClick={() => n.to && navigate(n.to)}
-                  className="text-sm md:text-[15px] hover:underline mx-6"
-                >
-                  {n.title} — {n.content}
-                </button>
-              ))}
+          {/* Scrolling ticker: pauses on hover/keyboard focus (WCAG 2.2.2) and
+              is static for users who prefer reduced motion. */}
+          <div className="group overflow-hidden whitespace-nowrap w-full motion-reduce:whitespace-normal">
+            <div className="inline-block min-w-full motion-safe:animate-[scroll_18s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]">
+              {news.map((n) =>
+                n.to && /^https?:\/\//i.test(n.to) ? (
+                  // External links (e.g. Google Maps) can't go through the router.
+                  <a
+                    key={n.title}
+                    href={n.to}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm md:text-[15px] hover:underline mx-6"
+                  >
+                    {n.title} — {n.content}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <button
+                    key={n.title}
+                    onClick={() => n.to && navigate(n.to)}
+                    className="text-sm md:text-[15px] hover:underline mx-6"
+                  >
+                    {n.title} — {n.content}
+                  </button>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -124,9 +147,9 @@ const WelcomePage: React.FC = () => {
       <section ref={oslobVideoRef} className="relative overflow-hidden">
         <video
           className="absolute inset-0 h-full w-full object-cover"
-          src={oslobVideoInView ? "/assets/vid/oslob-branch-opening.mp4" : undefined}
+          src={playOslobVideo ? "/assets/vid/oslob-branch-opening.mp4" : undefined}
           poster="/assets/vid/oslob-branch-opening-poster.webp"
-          autoPlay={oslobVideoInView}
+          autoPlay={playOslobVideo}
           muted
           loop
           playsInline
@@ -218,6 +241,8 @@ const WelcomePage: React.FC = () => {
             onClick={() => setShowContactModal(false)}
           >
             <motion.div
+              ref={contactPanelRef}
+              tabIndex={-1}
               className="bg-white/90 backdrop-blur-sm rounded-2xl p-7 w-[92%] max-w-md relative"
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -288,7 +313,7 @@ const WelcomePage: React.FC = () => {
     opacity: 1;
   }
   .swiper-pagination-bullet-active {
-    background: #459243; /* brand green */
+    background: #3a7a38; /* UI green (see tailwind.config.js "primary") */
   }
 `}
       </style>

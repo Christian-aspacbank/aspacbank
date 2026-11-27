@@ -1,4 +1,7 @@
 {
+  "crons": [
+    { "path": "/api/vitals-report", "schedule": "0 0 * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

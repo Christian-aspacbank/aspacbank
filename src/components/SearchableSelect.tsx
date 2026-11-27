@@ -72,7 +72,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({
         value={value}
         disabled={disabled}
         placeholder={placeholder}
-        className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
+        className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
         onFocus={() => setOpen(true)}
         onChange={(e) => {
           onChange(e.target.value);

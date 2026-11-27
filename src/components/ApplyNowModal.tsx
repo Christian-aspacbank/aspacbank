@@ -642,7 +642,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                         <input
                           id="apply-fullName"
                           placeholder="Full Name"
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
                           value={form.fullName}
                           onChange={(e) =>
                             update("fullName", toTitleCase(e.target.value))
@@ -670,7 +670,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                           inputMode="numeric"
                           pattern="\d*"
                           maxLength={11}
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
                           value={form.mobileNumber}
                           onChange={(e) => {
                             const digitsOnly = e.target.value
@@ -724,7 +724,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                           id="apply-email"
                           placeholder="name@gmail.com"
                           type="email"
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
                           value={form.email}
                           onChange={(e) => update("email", e.target.value)}
                           onBlur={() => {
@@ -782,7 +782,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                         <input
                           id="apply-division"
                           placeholder="Division"
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
                           value={form.division}
                           onChange={(e) =>
                             update("division", toTitleCase(e.target.value))
@@ -807,7 +807,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                         <input
                           id="apply-station"
                           placeholder="Station"
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
                           value={form.station}
                           onChange={(e) =>
                             update("station", toTitleCase(e.target.value))
@@ -874,7 +874,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                           type="text"
                           inputMode="numeric"
                           pattern="^[0-9,]*$"
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary"
                           value={form.loanAmount}
                           onChange={(e) => {
                             const digitsOnly = e.target.value.replace(
@@ -963,7 +963,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                         </label>
                         <select
                           id="apply-desiredTermMonths"
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 bg-white"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary bg-white"
                           value={form.desiredTermMonths}
                           onChange={(e) =>
                             update("desiredTermMonths", e.target.value)
@@ -1021,7 +1021,7 @@ const ApplyNowModal: React.FC<ApplyNowModalProps> = ({ isOpen, onClose }) => {
                         <textarea
                           id="apply-remarks"
                           placeholder="Optional notes (e.g., preferred contact time)"
-                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-300 min-h-[70px] sm:min-h-[90px]"
+                          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary min-h-[70px] sm:min-h-[90px]"
                           value={form.remarks}
                           onChange={(e) => update("remarks", e.target.value)}
                           disabled={isSending}

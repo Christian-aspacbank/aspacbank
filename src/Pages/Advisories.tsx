@@ -58,7 +58,7 @@ const LoansAdvisories: Advisory[] = [
       //   caption=""
       // />
       <figure className="mt-4">
-        <img
+        <img width={1000} height={1212}
           src="/bspsecuritips_newyear.webp"
           alt="BSP Security Tips – New Year advisory"
           loading="lazy"
@@ -92,7 +92,7 @@ const LoansAdvisories: Advisory[] = [
     },
     extra: (
       <figure className="mt-4">
-        <img
+        <img width={1600} height={1066}
           src="/bogo_reopens.jpg"
           alt="ASPAC Bank Bogo Branch reopening advisory"
           className="w-full rounded-2xl shadow-sm border border-gray-100"
@@ -201,7 +201,7 @@ const Hero: React.FC = () => (
           Live Announcements
         </span>
         <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-4">
-          Advisories & <span className="text-[#459243]">Updates</span>
+          Advisories & <span className="text-primary">Updates</span>
         </h1>
         <p className="text-sm sm:text-base text-gray-200 leading-relaxed max-w-xl">
           Stay securely informed with corporate operational changes, holiday
@@ -248,7 +248,7 @@ const AdvisoryCard: React.FC<{ a: Advisory; idx: number }> = ({ a, idx }) => {
         </div>
 
         {/* Card Heading Content */}
-        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-snug group-hover:text-[#459243] transition-colors duration-200 mb-3">
+        <h3 className="text-xl sm:text-2xl font-bold text-gray-900 leading-snug group-hover:text-primary transition-colors duration-200 mb-3">
           {a.title}
         </h3>
 
@@ -274,7 +274,7 @@ const AdvisoryCard: React.FC<{ a: Advisory; idx: number }> = ({ a, idx }) => {
             href={a.cta.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-white text-gray-800 hover:bg-[#459243] hover:text-white border border-gray-200 hover:border-[#459243] px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition duration-200"
+            className="inline-flex items-center gap-2 bg-white text-gray-800 hover:bg-primary hover:text-white border border-gray-200 hover:border-primary px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition duration-200"
           >
             <FaMapMarkerAlt className="text-xs opacity-70" />
             {a.cta.label}
@@ -288,18 +288,18 @@ const AdvisoryCard: React.FC<{ a: Advisory; idx: number }> = ({ a, idx }) => {
 export const RightRail: React.FC = () => (
   <aside className=" lg:top-6 space-y-6">
     <div className="bg-white rounded-2xl border border-gray-100 shadow-md p-6 relative overflow-hidden group">
-      <div className="absolute top-0 left-0 rotate-180 w-[60%] h-full bg-gradient-to-bl from-[#459243]/10 to-transparent rounded-bl-full pointer-events-none" />
+      <div className="absolute top-0 left-0 rotate-180 w-[60%] h-full bg-gradient-to-bl from-primary/10 to-transparent rounded-bl-full pointer-events-none" />
       <h2 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span className="h-2 w-2 rounded-full bg-[#459243]" />
+        <span className="h-2 w-2 rounded-full bg-primary" />
         Direct Support Channels
       </h2>
       <div className="space-x-3 flex w-full overflow-x-auto items-center  scrollbar-none  border-r-2 border-primary md:border-none md:border-r-0 p-2 ">
         
         <a
           href="mailto:aspacbank@aspacbank.com"
-          className="flex items-center gap-3.5 rounded-xl border border-gray-100 bg-gray-50/30 p-3.5 hover:bg-emerald-50/50 hover:border-[#459243]/20 transition-all duration-200 group/link shrink-0 w-[260px]  md:w-max"
+          className="flex items-center gap-3.5 rounded-xl border border-gray-100 bg-gray-50/30 p-3.5 hover:bg-emerald-50/50 hover:border-primary/20 transition-all duration-200 group/link shrink-0 w-[260px]  md:w-max"
         >
-          <div className="p-2.5 bg-white shadow-sm border border-gray-100 rounded-lg text-[#459243] group-hover/link:bg-[#459243] group-hover/link:text-white transition-colors duration-200">
+          <div className="p-2.5 bg-white shadow-sm border border-gray-100 rounded-lg text-primary group-hover/link:bg-primary group-hover/link:text-white transition-colors duration-200">
             <FaEnvelope />
           </div>
           <div className="min-w-0">
@@ -314,9 +314,9 @@ export const RightRail: React.FC = () => (
 
         <a
           href="tel:+638982722724"
-          className="flex items-center gap-3.5 rounded-xl border border-gray-100 bg-gray-50/30 p-3.5 hover:bg-emerald-50/50 hover:border-[#459243]/20 transition-all duration-200 group/link shrink-0 w-[260px] md:w-max"
+          className="flex items-center gap-3.5 rounded-xl border border-gray-100 bg-gray-50/30 p-3.5 hover:bg-emerald-50/50 hover:border-primary/20 transition-all duration-200 group/link shrink-0 w-[260px] md:w-max"
         >
-          <div className="p-2.5 bg-white shadow-sm border border-gray-100 rounded-lg text-[#459243] group-hover/link:bg-[#459243] group-hover/link:text-white transition-colors duration-200">
+          <div className="p-2.5 bg-white shadow-sm border border-gray-100 rounded-lg text-primary group-hover/link:bg-primary group-hover/link:text-white transition-colors duration-200">
             <FaMobileAlt />
           </div>
           <div>
@@ -329,9 +329,9 @@ export const RightRail: React.FC = () => (
 
         <a
           href="tel:+63325012724"
-          className="flex items-center gap-3.5 rounded-xl border border-gray-100 bg-gray-50/30 p-3.5 hover:bg-emerald-50/50 hover:border-[#459243]/20 transition-all duration-200 group/link shrink-0 w-[260px] md:w-max"
+          className="flex items-center gap-3.5 rounded-xl border border-gray-100 bg-gray-50/30 p-3.5 hover:bg-emerald-50/50 hover:border-primary/20 transition-all duration-200 group/link shrink-0 w-[260px] md:w-max"
         >
-          <div className="p-2.5 bg-white shadow-sm border border-gray-100 rounded-lg text-[#459243] group-hover/link:bg-[#459243] group-hover/link:text-white transition-colors duration-200">
+          <div className="p-2.5 bg-white shadow-sm border border-gray-100 rounded-lg text-primary group-hover/link:bg-primary group-hover/link:text-white transition-colors duration-200">
             <FaPhone />
           </div>
           <div>
@@ -425,7 +425,7 @@ const AdvisoriesPage: React.FC = () => {
                 placeholder="Search notices..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-gray-50 border border-gray-200 focus:border-[#459243] focus:ring-4 focus:ring-[#459243]/10 transition-all duration-200 rounded-xl py-2.5 pl-11 pr-4 text-sm font-medium text-gray-800 placeholder-gray-400 focus:outline-none"
+                className="w-full bg-gray-50 border border-gray-200 focus:border-primary focus:ring-4 focus:ring-primary transition-all duration-200 rounded-xl py-2.5 pl-11 pr-4 text-sm font-medium text-gray-800 placeholder-gray-400 focus:outline-none"
               />
             </div>
 
@@ -437,7 +437,7 @@ const AdvisoriesPage: React.FC = () => {
                   onClick={() => setSelectedKind(cat)}
                   className={`px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 border tracking-wide uppercase ${
                     selectedKind === cat
-                      ? "bg-[#459243] text-white border-[#459243] shadow-md shadow-emerald-700/10"
+                      ? "bg-primary text-white border-primary shadow-md shadow-emerald-700/10"
                       : "bg-white text-gray-600 border-gray-200 hover:border-gray-300 hover:bg-gray-50"
                   }`}
                 >
@@ -484,7 +484,7 @@ const AdvisoriesPage: React.FC = () => {
               className="bg-white rounded-2xl border border-gray-100 shadow-md p-6 sm:p-8"
             >
               <h2 className="text-lg font-bold text-gray-900 mb-5 flex items-center gap-2">
-                <FaMapMarkerAlt className="text-[#459243]" aria-hidden />
+                <FaMapMarkerAlt className="text-primary" aria-hidden />
                 Alternative Nearby Branch Network
               </h2>
               <div className="grid md:grid-cols-2 gap-5">
@@ -499,20 +499,20 @@ const AdvisoriesPage: React.FC = () => {
                       </p>
                       <ul className="space-y-2.5 text-sm font-normal text-gray-600">
                         <li className="flex items-start gap-2.5">
-                          <FaMapMarkerAlt className="text-[#459243] mt-1 shrink-0 text-xs" />
+                          <FaMapMarkerAlt className="text-primary mt-1 shrink-0 text-xs" />
                           <span>{branch.address}</span>
                         </li>
                         <li className="flex items-center gap-2.5">
-                          <FaPhone className="text-[#459243] shrink-0 text-xs" />
+                          <FaPhone className="text-primary shrink-0 text-xs" />
                           <span>{branch.phone}</span>
                         </li>
                         <li className="flex items-center gap-2.5">
-                          <FaClock className="text-[#459243] shrink-0 text-xs" />
+                          <FaClock className="text-primary shrink-0 text-xs" />
                           <span>{branch.hours}</span>
                         </li>
                         {branch.saturdayHours && (
                           <li className="flex items-center gap-2.5">
-                            <FaClock className="text-[#459243] shrink-0 text-xs" />
+                            <FaClock className="text-primary shrink-0 text-xs" />
                             <span>Saturday: {branch.saturdayHours}</span>
                           </li>
                         )}
