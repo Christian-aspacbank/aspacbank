@@ -2,6 +2,7 @@
 // (sent by src/reportWebVitals.ts with navigator.sendBeacon) and adds them to
 // daily totals in Upstash Redis. Reports are emailed by /api/vitals-report.
 const crypto = require("crypto");
+const getClientIp = require("./_lib/clientIp");
 const {
   redis,
   METRICS,
@@ -67,7 +68,7 @@ module.exports = async function handler(req, res) {
 
   try {
     // Light abuse protection. The IP is only hashed into a 60-second key.
-    const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+    const ip = getClientIp(req);
     const ipKey = `vitals:rl:${crypto.createHash("sha256").update(ip).digest("hex").slice(0, 16)}`;
     const hits = await redis.incr(ipKey);
     if (hits === 1) await redis.expire(ipKey, 60);

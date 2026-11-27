@@ -16,16 +16,7 @@ const BURST_MAX = 1; // max 1 submit / 2 seconds
 
 const ipBuckets = new Map();
 
-function getClientIp(req) {
-  const xff = String(req.headers["x-forwarded-for"] || "");
-  const ipFromXff = xff.split(",")[0].trim();
-  return (
-    ipFromXff ||
-    req.socket?.remoteAddress ||
-    req.connection?.remoteAddress ||
-    "unknown"
-  );
-}
+const getClientIp = require("./_lib/clientIp");
 
 // Allowlist for the site origin; used to reject cross-site form posts.
 const ALLOWED_ORIGINS = new Set([
