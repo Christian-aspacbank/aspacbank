@@ -1,26 +1,18 @@
 // /api/submit.js
 const { IncomingForm } = require("formidable");
 const fs = require("fs");
-const { Redis } = require("@upstash/redis");
+const redis = require("./_lib/redis");
 
 // ---------- rate limit (per IP) ----------
 // Vercel functions are stateless/multi-instance, so a module-level Map alone
 // cannot enforce a limit across concurrent invocations. When Upstash Redis
-// env vars are configured (UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN)
-// we use a shared Redis-backed counter; otherwise we fail open to the old
-// in-memory check (best-effort only, per-instance).
+// env vars are configured (UPSTASH_REDIS_REST_* or KV_REST_API_*, see
+// _lib/redis.js) we use a shared Redis-backed counter; otherwise we fail open
+// to the old in-memory check (best-effort only, per-instance).
 const RATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const RATE_MAX = 2; // max 2 submits / 10 minutes
 const BURST_WINDOW_MS = 2 * 1000; // 2 seconds
 const BURST_MAX = 1; // max 1 submit / 2 seconds
-
-const redis =
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    ? new Redis({
-        url: process.env.UPSTASH_REDIS_REST_URL,
-        token: process.env.UPSTASH_REDIS_REST_TOKEN,
-      })
-    : null;
 
 const ipBuckets = new Map();
 

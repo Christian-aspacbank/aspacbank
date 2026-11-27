@@ -9,15 +9,7 @@
 //   vitals:<YYYY-MM-DD>:poorpages   field "<METRIC> <path>" -> poor count
 // Only anonymous numbers and the landing-page path are stored. No IPs,
 // cookies, user agents or identifiers.
-const { Redis } = require("@upstash/redis");
-
-const redis =
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    ? new Redis({
-        url: process.env.UPSTASH_REDIS_REST_URL,
-        token: process.env.UPSTASH_REDIS_REST_TOKEN,
-      })
-    : null;
+const redis = require("./redis");
 
 // Google's thresholds (https://web.dev/articles/vitals). good <= [0], poor > [1].
 // step/max define the histogram used to estimate p75.
