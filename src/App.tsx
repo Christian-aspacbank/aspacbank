@@ -109,7 +109,10 @@ const SiteLayout: React.FC = () => {
         <main id="main-content" tabIndex={-1}>
         <Suspense
           fallback={
-            <div className="flex min-h-[50vh] items-center justify-center">
+            // Full screen tall so the footer stays below the fold while a
+            // lazy page loads; a shorter placeholder let the footer show and
+            // then jump down (poor mobile CLS on /branches, /loans, ...).
+            <div className="flex min-h-screen items-center justify-center">
               <span className="sr-only">Loading page…</span>
             </div>
           }

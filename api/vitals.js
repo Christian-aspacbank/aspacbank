@@ -49,6 +49,13 @@ function cleanPath(p) {
   return /^[\w\-./%~]*$/.test(path) ? path.toLowerCase() : null;
 }
 
+/** CLS attribution selector from web-vitals: printable ASCII, no spaces, bounded. */
+function cleanTarget(t) {
+  if (typeof t !== "string") return null;
+  const s = t.slice(0, 120);
+  return /^[\x21-\x7e]+$/.test(s) ? s : null;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -97,6 +104,14 @@ module.exports = async function handler(req, res) {
         const pagesKey = `vitals:${date}:poorpages`;
         p.hincrby(pagesKey, `${name} ${path}`, 1);
         p.expire(pagesKey, ttl);
+
+        // Which element moved, for poor visual stability (see weekly report).
+        const target = name === "CLS" ? cleanTarget(m?.target) : null;
+        if (target) {
+          const targetsKey = `vitals:${date}:clstargets`;
+          p.hincrby(targetsKey, `${path} ${target}`, 1);
+          p.expire(targetsKey, ttl);
+        }
       }
     }
 

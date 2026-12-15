@@ -58,7 +58,26 @@ async function loadRange(fromDaysAgo, toDaysAgo) {
     for (const [k, v] of Object.entries(h || {})) pages.set(k, (pages.get(k) || 0) + Number(v));
   }
   const topPoor = [...pages.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
-  return { dates, data: out, topPoor };
+
+  const targetHashes = await Promise.all(dates.map((dt) => redis.hgetall(`vitals:${dt}:clstargets`)));
+  const targets = new Map();
+  for (const h of targetHashes) {
+    for (const [k, v] of Object.entries(h || {})) targets.set(k, (targets.get(k) || 0) + Number(v));
+  }
+  const topShifts = [...targets.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  return { dates, data: out, topPoor, topShifts };
+}
+
+function shiftTargetsList(topShifts) {
+  if (!topShifts.length) return "<p>No element data yet.</p>";
+  return `<ol>${topShifts
+    .map(([k, count]) => {
+      const i = k.indexOf(" ");
+      const path = k.slice(0, i);
+      const target = k.slice(i + 1);
+      return `<li><a href="${esc(SITE + path)}">${esc(path)}</a> — <code>${esc(target)}</code>: ${count} poor visit${count === 1 ? "" : "s"}</li>`;
+    })
+    .join("")}</ol>`;
 }
 
 function badge(rating) {
@@ -183,7 +202,10 @@ async function weeklySummary(minSamples) {
       `Weekly website speed summary`,
       `<p style="margin-top:0;color:#444">${from} to ${to} (Manila time). Overall: ${badge(overall)}</p>
        ${metricTable(week, prev, minSamples)}
-       <h3>Pages with the most poor visits this week</h3>${poorPagesList(week.topPoor)}`
+       <h3>Pages with the most poor visits this week</h3>${poorPagesList(week.topPoor)}
+       <h3>What moved (poor visual stability)</h3>
+       <p style="color:#444;margin-top:0">The page element that shifted the most during poor-CLS visits, as a CSS selector.</p>
+       ${shiftTargetsList(week.topShifts)}`
     ),
   };
 }

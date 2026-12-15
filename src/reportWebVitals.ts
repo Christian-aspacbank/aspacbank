@@ -1,6 +1,9 @@
 import type { Metric } from "web-vitals";
+import type { CLSMetricWithAttribution } from "web-vitals/attribution";
 
-type Sample = { name: Metric["name"]; value: number };
+// `target`: for CLS only, a short CSS selector of the element that moved the
+// most (from web-vitals' attribution build). No text or user data.
+type Sample = { name: Metric["name"]; value: number; target?: string };
 
 /**
  * Real-visitor Core Web Vitals (web-vitals v4: LCP, INP, CLS, FCP, TTFB).
@@ -16,7 +19,7 @@ const reportWebVitals = (onPerfEntry?: (metric: Metric) => void) => {
   const send = onPerfEntry ?? (process.env.NODE_ENV === "production" ? beaconSender() : null);
   if (!send) return;
 
-  import("web-vitals").then(({ onCLS, onINP, onLCP, onFCP, onTTFB }) => {
+  import("web-vitals/attribution").then(({ onCLS, onINP, onLCP, onFCP, onTTFB }) => {
     onCLS(send);
     onINP(send);
     onLCP(send);
@@ -52,7 +55,12 @@ function beaconSender() {
 
   // Keep only the latest value per metric (CLS/INP update during the visit).
   return (metric: Metric) => {
-    queue.set(metric.name, { name: metric.name, value: metric.value });
+    const sample: Sample = { name: metric.name, value: metric.value };
+    if (metric.name === "CLS") {
+      const target = (metric as CLSMetricWithAttribution).attribution?.largestShiftTarget;
+      if (target) sample.target = target.slice(0, 120);
+    }
+    queue.set(metric.name, sample);
   };
 }
 
