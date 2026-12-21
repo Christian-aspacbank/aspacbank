@@ -9,9 +9,9 @@ import { LEGAL_DOCUMENTS } from "./Pages/legalDocuments";
 
 // Floating widget, not part of the critical above-the-fold render — keep it
 // out of the initial bundle's parse/execute cost.
-const ChatBot = lazy(() =>
-  import("./components/ChatBot").then((m) => ({ default: m.ChatBot })),
-);
+// const ChatBot = lazy(() =>
+//   import("./components/ChatBot").then((m) => ({ default: m.ChatBot })),
+// );
 
 // Route-level code splitting: everything except the homepage/navbar loads
 // on demand, so e.g. pdfjs-dist (pulled in by AnnualReports/AnnualReport2024
