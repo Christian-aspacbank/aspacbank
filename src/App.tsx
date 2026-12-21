@@ -151,9 +151,9 @@ const SiteLayout: React.FC = () => {
         </Routes>
         </Suspense>
         </main>
-        <Suspense fallback={null}>
+        {/* <Suspense fallback={null}>
           <ChatBot />
-        </Suspense>
+        </Suspense> */}
         {/* <Footer /> */}
         <FooterBadge/>
       </div>
